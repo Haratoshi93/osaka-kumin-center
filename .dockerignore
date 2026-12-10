@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+.git/
+.github/
+.agents/
+.env
+*.bat
+sleep_screen*
+test_sleep*
+wakeup.py
+github_push.py

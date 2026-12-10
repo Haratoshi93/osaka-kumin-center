@@ -7,6 +7,9 @@ import concurrent.futures
 import jpholiday
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+# 日本標準時 (JST) のタイムゾーン定義
+JST = datetime.timezone(datetime.timedelta(hours=9))
+
 # 施設一覧
 FACILITIES = {
     '01': '大阪市立北区民センター',
@@ -320,7 +323,7 @@ selected_names = st.multiselect(
 
 col_date, col_cap = st.columns(2)
 
-today = datetime.date.today()
+today = datetime.datetime.now(JST).date()
 
 with col_date:
     show_weekend_only = st.toggle("🎌 金・土・日・祝のみ表示", value=True)
@@ -577,7 +580,7 @@ if search_clicked:
             if error:
                 st.error(error)
             elif html_table:
-                now_str = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
+                now_str = datetime.datetime.now(JST).strftime("%Y/%m/%d %H:%M:%S")
                 
                 result_html = f'''<div class="result-panel">
 <div class="result-header">

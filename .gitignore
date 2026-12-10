@@ -1,0 +1,33 @@
+﻿# Environments
+.env
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.class
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.spec
+
+# Local debug / helper files
+.agents/
+github_push.py
+run_app.bat
+sleep_screen.html
+sleep_screen.png
+sleep_screen2.html
+sleep_screen2.png
+test_sleep.py
+test_sleep2.py
+wakeup.py
